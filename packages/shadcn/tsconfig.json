@@ -11,5 +11,5 @@
       "@workspace/ui/*": ["./src/*"]
     }
   },
-  "include": ["./src/lib/**/*"]
+  "include": ["."]
 }

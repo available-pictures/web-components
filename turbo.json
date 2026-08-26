@@ -6,6 +6,7 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },
+    "catch": { "dependsOn": ["^catch"] },
     "serve": { "cache": false, "persistent": true },
     "start": {
       "dependsOn": ["^start"],

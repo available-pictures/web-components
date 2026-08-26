@@ -2,9 +2,7 @@
   "extends": "@available-pictures/typescript-plugin-config/tsconfig.react.json",
   "compilerOptions": {
     "paths": {
-      "@/ui/*": ["./src/*"],
-      "@available-pictures/shadcn/*": ["../shadcn/src/*"],
-      "@workspace/ui/*": ["../shadcn/src/*"]
+      "@/ui/*": ["./src/*"]
     }
   },
   "include": ["."]

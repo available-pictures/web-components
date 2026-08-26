@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "turbo build",
+    "catch": "turbo catch",
     "serve": "turbo serve",
     "start": "turbo start",
     "lint": "turbo lint",
