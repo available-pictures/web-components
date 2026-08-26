@@ -1,0 +1,34 @@
+{
+  "name": "@available-pictures/oxlint-plugin-config",
+  "version": "1.0.0",
+  "description": "Shared oxlint configuration for the available-pictures monorepo.",
+  "keywords": [
+    "oxlint",
+    "linter",
+    "config",
+    "lint",
+    "oxc"
+  ],
+  "files": [
+    "README.md",
+    ".oxlintrc.json",
+    ".oxlintrc.react.json",
+    "common.mjs",
+    "common.d.ts",
+    "react.mjs",
+    "react.d.ts"
+  ],
+  "exports": {
+    "./common": {
+      "import": "./common.mjs",
+      "types": "./common.d.ts"
+    },
+    "./react": {
+      "import": "./react.mjs",
+      "types": "./react.d.ts"
+    }
+  },
+  "peerDependencies": {
+    "oxlint": ">=1"
+  }
+}

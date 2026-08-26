@@ -1,0 +1,30 @@
+{
+  "name": "@available-pictures/typescript-plugin-config",
+  "version": "1.0.0",
+  "description": "Shared TypeScript configuration for modern web browser applications.",
+  "keywords": [
+    "typescript",
+    "tsconfig",
+    "ts"
+  ],
+  "files": [
+    "README.md",
+    "tsconfig.common.json",
+    "tsconfig.json",
+    "tsconfig.lib.json",
+    "tsconfig.node.json",
+    "tsconfig.react.json",
+    "tsconfig.types.json"
+  ],
+  "exports": {
+    "./tsconfig.common.json": "./tsconfig.common.json",
+    "./tsconfig.json": "./tsconfig.json",
+    "./tsconfig.lib.json": "./tsconfig.lib.json",
+    "./tsconfig.node.json": "./tsconfig.node.json",
+    "./tsconfig.react.json": "./tsconfig.react.json",
+    "./tsconfig.types.json": "./tsconfig.types.json"
+  },
+  "peerDependencies": {
+    "typescript": ">=6"
+  }
+}

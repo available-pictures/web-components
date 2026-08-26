@@ -1,0 +1,11 @@
+{
+  "extends": [
+    "./tsconfig.common.json",
+    "./tsconfig.types.json",
+    "./tsconfig.lib.json"
+  ],
+  "compilerOptions": {
+    "lib": ["esnext", "DOM", "DOM.AsyncIterable", "DOM.Iterable"],
+    "jsx": "react-jsx"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "extends": "@available-pictures/typescript-plugin-config/tsconfig.react.json",
+  "references": [{ "path": "../shadcn" }],
+  "compilerOptions": {
+    "paths": {
+      "@/ui/*": ["./src/*"],
+      "@available-pictures/shadcn/components/*": [
+        "../shadcn/dist/components/*.d.mts",
+        "../shadcn/dist/components/*.mjs"
+      ],
+      "@available-pictures/shadcn/hooks/*": [
+        "../shadcn/dist/hooks/*.d.mts",
+        "../shadcn/dist/hooks/*.mjs"
+      ],
+      "@available-pictures/shadcn/lib/*": [
+        "../shadcn/dist/lib/*.d.mts",
+        "../shadcn/dist/lib/*.mjs"
+      ]
+    }
+  },
+  "include": ["."]
+}

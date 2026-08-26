@@ -1,0 +1,23 @@
+# build output
+dist/
+
+# dependencies
+node_modules/
+
+# logs
+*.log
+
+# environment variables
+.env*
+
+# turbo
+.turbo
+
+# macOS-specific files
+.DS_Store
+
+# typescript
+*.tsbuildinfo
+
+# storybook
+storybook-static

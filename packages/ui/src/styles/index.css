@@ -1,0 +1,4 @@
+@import "@available-pictures/shadcn/styles/tailwind.css";
+@import "@available-pictures/shadcn/styles/layers/base.pointer.css";
+@import "@available-pictures/shadcn/styles/fonts/geist.css";
+@import "@available-pictures/shadcn/styles/themes.css";

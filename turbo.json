@@ -1,0 +1,20 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "ui": "tui",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "serve": { "cache": false, "persistent": true },
+    "start": {
+      "dependsOn": ["^start"],
+      "cache": false
+    },
+    "lint": {},
+    "lint:fix": {},
+    "prettier": {},
+    "prettier:fix": {},
+    "typecheck": { "dependsOn": ["^typecheck"] }
+  }
+}

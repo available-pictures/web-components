@@ -1,0 +1,33 @@
+{
+  "name": "@internal/storybook",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "build": "storybook build --output-dir ./dist",
+    "serve": "npx serve dist",
+    "start": "storybook dev -p 6006",
+    "lint": "oxlint",
+    "prettier": "prettier \"**/*.{ts,tsx}\"",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@available-pictures/ui": "file:../../packages/ui",
+    "@storybook-community/storybook-dark-mode": "^7",
+    "@storybook/addon-a11y": "^10",
+    "@storybook/addon-docs": "^10",
+    "@storybook/addon-vitest": "^10",
+    "@storybook/react-vite": "^10",
+    "@tailwindcss/vite": "^4",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6",
+    "@vitest/browser-playwright": "^4",
+    "playwright": "latest",
+    "storybook": "^10.5.10",
+    "typescript": "^6",
+    "vite": "8.2.2",
+    "vitest": "^4"
+  }
+}
