@@ -15,6 +15,9 @@
     "lint:fix": {},
     "prettier": {},
     "prettier:fix": {},
-    "typecheck": { "dependsOn": ["^typecheck"] }
+    "typecheck": {
+      "dependsOn": ["^typecheck", "^start"],
+      "cache": true
+    }
   }
 }
