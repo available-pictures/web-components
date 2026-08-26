@@ -41,5 +41,5 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
-      - run: turbo run catch
+      - run: npm run catch
       - run: npm run typecheck
