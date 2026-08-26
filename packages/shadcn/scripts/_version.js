@@ -8,9 +8,13 @@ const DIST_PACKAGE = path.resolve(ROOT, "dist", "package.json");
 const ROOT_PACKAGE = path.resolve(ROOT, "package.json");
 
 function getVersion(filePath) {
-  const content = fs.readFileSync(filePath, "utf8");
-  const json = JSON.parse(content);
-  return json.version || null;
+  try {
+    const content = fs.readFileSync(filePath, "utf8");
+    const json = JSON.parse(content);
+    return json.version || null;
+  } catch {
+    return null;
+  }
 }
 
 export default {
