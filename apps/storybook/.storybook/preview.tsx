@@ -1,12 +1,13 @@
 import { DarkModeDocsContainer } from "@storybook-community/storybook-dark-mode/docs";
 import type { Preview } from "@storybook/react-vite";
 
-import { ThemeDecorator } from "./decorators";
+import { DirectionDecorator } from "./decorators/DirectionDecorator";
+import { ThemeDecorator } from "./decorators/ThemeDecorator";
 
 import "@available-pictures/ui/styles/index.css";
 
 const preview: Preview = {
-  decorators: [ThemeDecorator],
+  decorators: [ThemeDecorator, DirectionDecorator],
   parameters: {
     docs: {
       container: DarkModeDocsContainer,
@@ -39,9 +40,25 @@ const preview: Preview = {
       test: "todo",
     },
   },
+
   initialGlobals: {
-    // 👇 Set the initial background color
     backgrounds: { value: "dark" },
+    direction: { value: "ltr" },
+  },
+
+  globalTypes: {
+    direction: {
+      description: "Text direction",
+      defaultValue: "ltr",
+      toolbar: {
+        icon: "type",
+        items: [
+          { value: undefined, icon: "refresh", title: "Reset text direction" },
+          { value: "ltr", icon: "arrowright", title: "LTR" },
+          { value: "rtl", icon: "arrowleft", title: "RTL" },
+        ],
+      },
+    },
   },
 };
 

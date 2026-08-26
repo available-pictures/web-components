@@ -68,6 +68,11 @@ const meta = {
       control: "boolean",
       table: { defaultValue: { summary: "false" } },
     },
+    loading: {
+      description: "Show loading spinner inside the button",
+      control: "boolean",
+      table: { defaultValue: { summary: "false" } },
+    },
     children: {
       description: "Button label / content",
       control: "text",
@@ -198,25 +203,25 @@ export const WithIcons: Story = {
         <Plus />
       </Button>
       <Button {...args}>
-        <Plus /> Add
+        <Plus data-icon="inline-start" /> Add
       </Button>
       <Button {...args} size="icon" variant="outline" aria-label="Right">
         <ArrowRight />
       </Button>
       <Button {...args} variant="outline">
-        <ArrowRight /> Next
+        <ArrowRight data-icon="inline-start" /> Next
       </Button>
       <Button {...args} size="icon" variant="secondary" aria-label="Down">
         <ChevronDown />
       </Button>
       <Button {...args} variant="secondary">
-        More <ChevronDown />
+        More <ChevronDown data-icon="inline-end" />
       </Button>
       <Button {...args} size="icon" variant="destructive" aria-label="Delete">
         <Trash2 />
       </Button>
       <Button {...args} variant="destructive">
-        <Trash2 /> Delete
+        <Trash2 data-icon="inline-start" /> Delete
       </Button>
     </div>
   ),
@@ -293,4 +298,29 @@ export const AsAnchor: Story = {
 
 export const AsLink: Story = {
   render: (args) => <Button {...args} render={<a href="#link">Open Link</a>} />,
+};
+
+/** Loading state with inline spinner. */
+export const Loading: Story = {
+  args: {
+    loading: true,
+    children: "Generating",
+  },
+  render: (args) => (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        gap: 12,
+        alignItems: "center",
+      }}
+    >
+      <Button {...args} variant="outline">
+        Generating
+      </Button>
+      <Button {...args} variant="secondary">
+        Downloading
+      </Button>
+    </div>
+  ),
 };

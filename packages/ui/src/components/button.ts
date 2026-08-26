@@ -1,1 +1,1 @@
-export * from "../core/button";
+export * from "../external/button";
