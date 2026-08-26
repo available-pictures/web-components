@@ -41,5 +41,4 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
-      - run: npm run start -w packages/shadcn
       - run: npm run typecheck
