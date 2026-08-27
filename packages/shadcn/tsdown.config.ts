@@ -2,7 +2,7 @@ import { defineConfig } from "tsdown";
 
 export default defineConfig({
   plugins: [
-    // Some frameworks doesn't works with React Compiler (@astrojs/react)
+    // Some frameworks doesn't works with React Compiler (@astrojs/react) without add plugin of React Compiler in this framework.
     //
     // import pluginBabel from "@rolldown/plugin-babel";
     // import { reactCompilerPreset } from "@vitejs/plugin-react";
