@@ -10,7 +10,7 @@
   "repository": {
     "type": "git",
     "directory": "packages/shadcn",
-    "url": "https://github.com/available-pictures/web-components.git"
+    "url": "github:available-pictures/web-components"
   },
   "scripts": {
     "catch": "node scripts/catch.js",

@@ -3,6 +3,10 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "github:available-pictures/web-components"
+  },
   "scripts": {
     "build": "turbo build",
     "catch": "turbo catch",
