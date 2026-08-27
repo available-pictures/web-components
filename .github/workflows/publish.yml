@@ -31,8 +31,13 @@ jobs:
           cache: npm
       # https://github.com/npm/cli/issues/4828
       - run: npm install
-      - run: npm ls @rolldown/binding-linux-x64-gnu
-      - run: ls -la node_modules/@rolldown/
+      - run: |
+          npm --version
+          npm config get omit
+          npm config get include
+          npm ls rolldown
+          grep -n '"node_modules/@rolldown/binding-linux-x64-gnu"' package-lock.json || true
+          ls -la node_modules/@rolldown/ || true
       - run: npm run catch
       - run: npm run build
       - run: npm publish ./${{ inputs.package }}/dist
