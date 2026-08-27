@@ -15,6 +15,9 @@
     "directory": "packages/ui",
     "url": "https://github.com/available-pictures/web-components.git"
   },
+  "publishConfig": {
+    "@available-pictures:registry": "https://npm.pkg.github.com"
+  },
   "scripts": {
     "build": "tsdown",
     "lint": "oxlint",
