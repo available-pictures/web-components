@@ -58,8 +58,6 @@ import { Button } from "@available-pictures/ui/button";
 
 ```tsx
 import "@available-pictures/ui/styles.css";
-// or importing only needed part of css (ex. fonts)
-import "@available-pictures/ui/styles/fonts.css";
 ```
 
 ## Adding a New Component

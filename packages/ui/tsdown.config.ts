@@ -17,10 +17,20 @@ export default defineConfig({
   sourcemap: true,
   unbundle: true,
   treeshake: true,
-  copy: ["src/styles", "package.json", "README.md"],
+  copy: [
+    "package.json",
+    "README.md",
+    // if `@available-pictures/shadcn` was been public, `alwaysBundle` would not be needed, but since it is private, we need to bundle it
+    { from: "../shadcn/src/styles", to: "dist/shadcn/src" },
+    {
+      from: "src/styles/index.dist.css",
+      to: "dist/styles",
+      rename: "index.css",
+    },
+  ],
   deps: {
     // if `@available-pictures/shadcn` was been public, `alwaysBundle` would not be needed, but since it is private, we need to bundle it
-    alwaysBundle: ["@available-pictures/shadcn/**/*"],
+    alwaysBundle: ["@available-pictures/shadcn/**/*", "@workspace/ui/**/*"],
     neverBundle: true,
   },
 });
