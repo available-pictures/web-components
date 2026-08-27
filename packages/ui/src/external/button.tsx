@@ -1,3 +1,5 @@
+import { buttonVariants } from "@available-pictures/shadcn/components/button";
+
 import { Button as ShadcnButton } from "../core/button";
 import { Spinner } from "../core/spinner";
 
@@ -17,5 +19,4 @@ function Button({
   );
 }
 
-export { buttonVariants } from "../core/button";
-export { Button };
+export { Button, buttonVariants };
