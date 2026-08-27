@@ -47,9 +47,9 @@ jobs:
       - run: npm run build -- --filter="./${{ inputs.package }}"
       - run: |
           if [ -n "${{ inputs.tag }}" ]; then
-            npm publish ${{ inputs.package }} --tag "${{ inputs.tag }}"
+            npm publish ./${{ inputs.package }} --tag "${{ inputs.tag }}"
           else
-            npm publish ${{ inputs.package }}
+            npm publish ./${{ inputs.package }}
           fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
