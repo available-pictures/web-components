@@ -1,8 +1,7 @@
 {
   "name": "@available-pictures/ui",
-  "version": "0.0.1",
+  "version": "0.0.1-rc.1",
   "type": "module",
-  "private": true,
   "keywords": [
     "ui",
     "ui-kit",
