@@ -26,6 +26,7 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: "@available-pictures"
       - run: npm ci
+      - run: npm run catch
       - run: npm run build
       - run: npm publish ./${{ inputs.package }}/dist
         env:
