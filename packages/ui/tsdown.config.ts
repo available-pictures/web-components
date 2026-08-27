@@ -1,13 +1,16 @@
-import pluginBabel from "@rolldown/plugin-babel";
-import { reactCompilerPreset } from "@vitejs/plugin-react";
 import { defineConfig } from "tsdown";
 
 export default defineConfig({
   plugins: [
-    pluginBabel({
-      // Use the React compiler preset to handle JSX and other React@19 specific transformations
-      presets: [reactCompilerPreset()],
-    }),
+    // Some frameworks doesn't works with React Compiler (@astrojs/react)
+    //
+    // import pluginBabel from "@rolldown/plugin-babel";
+    // import { reactCompilerPreset } from "@vitejs/plugin-react";
+    //
+    // pluginBabel({
+    //   // Use the React compiler preset to handle JSX and other React@19 specific transformations
+    //   presets: [reactCompilerPreset()],
+    // }),
   ],
   entry: ["src/index.ts", "src/**/*.(ts|tsx)"],
   // Do not support legacy browsers, so we can use ESM format only

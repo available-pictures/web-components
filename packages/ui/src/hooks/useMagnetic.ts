@@ -65,11 +65,11 @@ function useMagnetic(config: Partial<MagneticConfig> = {}) {
   const isActive = React.useRef(false);
   const stepRef = React.useRef<((time: number) => void) | null>(null);
   const {
-    mass,
-    tension,
-    friction,
-    offset: maxOffset,
-  } = { ...DEFAULT_MAGNETIC_CONFIG, ...config };
+    mass = DEFAULT_MAGNETIC_CONFIG.mass,
+    tension = DEFAULT_MAGNETIC_CONFIG.tension,
+    friction = DEFAULT_MAGNETIC_CONFIG.friction,
+    offset = DEFAULT_MAGNETIC_CONFIG.offset,
+  } = config;
 
   const stop = React.useCallback(() => {
     if (rafId.current) {
@@ -122,7 +122,7 @@ function useMagnetic(config: Partial<MagneticConfig> = {}) {
 
   const start = React.useCallback(
     (to: Position, onChange?: typeof callback.current) => {
-      target.current = clampPosition(to, maxOffset);
+      target.current = clampPosition(to, offset);
       lastTime.current = 0;
       if (onChange) {
         callback.current = onChange;
@@ -133,7 +133,7 @@ function useMagnetic(config: Partial<MagneticConfig> = {}) {
         rafId.current = requestAnimationFrame(stepRef.current!);
       }
     },
-    [maxOffset],
+    [offset],
   );
 
   return start;
