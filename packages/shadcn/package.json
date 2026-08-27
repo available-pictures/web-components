@@ -2,7 +2,6 @@
   "name": "@available-pictures/shadcn",
   "version": "4.19.0",
   "type": "module",
-  "private": true,
   "keywords": [
     "ui",
     "shadcn",
@@ -14,8 +13,8 @@
     "url": "https://github.com/available-pictures/web-components.git"
   },
   "scripts": {
-    "catch": "node scripts/start.js",
-    "start": "npm run catch && npm run build",
+    "catch": "node scripts/catch.js",
+    "start": "npm run catch",
     "build": "node scripts/build.js"
   },
   "exports": {

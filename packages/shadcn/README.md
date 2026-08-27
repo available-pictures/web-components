@@ -1,90 +1,82 @@
-# @available-pictures/ui
+# @available-pictures/shadcn
 
-Shared UI kit for web projects, built on **shadcn/ui** and **@base-ui/react**.
+Package for distributing shadcn/ui components as an npm package.
 
-## Purpose
+## Usage
 
-A centralized library of reusable React components, hooks, and styles used by all applications in the monorepo (`apps/web`, `apps/storybook`, etc.) and external apps.
+Import components, hooks, lib utilities, and styles as needed:
 
-## Tech Stack
+```ts
+// Components
+import { Button } from "@available-pictures/shadcn/components/button";
+// Hooks
+import { useMobile } from "@available-pictures/shadcn/hooks/use-mobile";
+// Lib
+import { cn } from "@available-pictures/shadcn/lib/utils";
 
-- **React 19** — components and primitives
-- **@base-ui/react** — accessible primitives (Button, etc.)
-- **Tailwind CSS 4** — utility classes
-- **class-variance-authority** — component variants
-- **clsx + tailwind-merge** — conditional classes (`cn`)
-- **lucide-react** — icons
-- **tsdown** — library build tool
-
-## Structure
-
-```
-packages/ui/
-├── src/
-│   ├── components/         # Exports of all components
-│   ├── core/               # Source with shadcn ui (basic components)
-│   ├── external/           # Custom components
-│   ├── hooks/              # Custom hooks
-│   ├── lib/                # Custom library methods
-│   └── styles/             # Global styles, themes, Tailwind
-└── dist/                   # Build output
+// Styles
+import "@available-pictures/shadcn/styles/default.css";
 ```
 
-## Installation
+## Available Exports
 
-The package is part of the monorepo and is connected via **npm workspaces**. When you install dependencies from the repo root, it is available automatically:
+- `./components/*` - Pre-built shadcn/ui components (`.mjs`)
+- `./hooks/*` - Pre-built shadcn/ui hooks (`.mjs`)
+- `./lib/*` - Shared utility functions from shadcn/ui (`.mjs`)
+- `./styles/*` - CSS styles, including Tailwind layers, fonts, and themes
 
-```bash
-npm install
+## Development
+
+### Commands
+
+| Command         | Description                                              |
+| --------------- | -------------------------------------------------------- |
+| `npm run catch` | Fetch components from `@shadcn/ui`                       |
+| `npm run start` | Alias for `npm run catch` for turborepo monorepo command |
+| `npm run build` | Bundle library                                           |
+
+### Catch
+
+This command runs `shadcn add -aoy` using the version specified in `package.json` to sync all available components and functions into `./src/*` from `@shadcn/ui`.
+
+```sh
+npm run catch
 ```
 
-## Building
+> **Note:** Do not modify components directly in `./src`. Treat this package as a source of truth and only use it in downstream packages or applications.
 
-```bash
+### Build
+
+The build process uses `tsdown` to compile and bundle the package. It emits ESM modules with TypeScript declarations and copies styles and assets to `./dist`.
+
+```sh
 npm run build
 ```
 
-The build output goes to `dist/`. During development, components are imported directly from `src/` via workspace aliases.
+> **Note:** The distributable output is generated in `./dist`.
 
-## Using in Applications
+## Default Configuration
 
-### Importing Components
+Since `shadcn/ui@4.19.0`, library sets this configuration by default:
 
-```tsx
-import { Button } from "@available-pictures/ui/button";
-```
+- **Style:** `base-nova`
+- **Tailwind:** Uses CSS variables with `neutral` base color
+- **Icons:** `lucide-react`
+- **RTL:** Enabled
 
-### Importing Styles
+## Library configuration
 
-```tsx
-import "@available-pictures/ui/styles.css";
-// or importing only needed part of css (ex. fonts)
-import "@available-pictures/ui/styles/fonts.css";
-```
-
-## Adding a New Component
-
-```bash
-cd packages/ui
-npx shadcn@latest add input
-```
-
-After adding a component:
-
-1. Export it from `src/components/index.ts`:
-
-```ts
-export { Input } from "./input";
-```
-
-2. If needed, add additional external dependencies to `tsdown.config.ts`.
+- **React Compiler:** Enabled via Babel preset during build (see: https://tsdown.dev/recipes/react-support#enabling-react-compiler)
+- **.css:** Divide `globals.css` to separated `.css`-files
 
 ## Notes
 
-- `peerDependencies` include `react`, `react-dom`, `@base-ui/react`, etc. - they are not bundled.
-- CSS files are copied to `dist/styles/` without processing, because Tailwind compilation happens in consuming applications.
+- `peerDependencies` (`react`, `react-dom`) are not bundled and must be installed in the consuming project.
+- `./styles` contains separated CSS layers, fonts, and themes for selective imports in downstream packages or applications.
+- The package is built as unbundled ESM for optimal tree-shaking.
 
 ## Useful Links
 
 - [shadcn/ui](https://ui.shadcn.com)
 - [@base-ui/react](https://base-ui.com)
+- [tsdown](https://tsdown.dev/)
