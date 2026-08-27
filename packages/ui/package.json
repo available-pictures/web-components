@@ -1,6 +1,6 @@
 {
   "name": "@available-pictures/ui",
-  "version": "0.0.1-rc.4",
+  "version": "0.0.1-rc.5",
   "type": "module",
   "keywords": [
     "ui",
@@ -49,6 +49,7 @@
     "react-dom": "^19"
   },
   "devDependencies": {
+    "@available-pictures/shadcn": "4.19.0-rc.1",
     "@eslint/js": "^10",
     "@rolldown/plugin-babel": "^0.2.3",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
@@ -70,8 +71,5 @@
     "recharts": "3.8.0",
     "tailwind-merge": "3.6.0",
     "zod": "4.4.3"
-  },
-  "optionalDependencies": {
-    "@available-pictures/shadcn": "4.19.0"
   }
 }
