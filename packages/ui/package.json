@@ -1,6 +1,6 @@
 {
   "name": "@available-pictures/ui",
-  "version": "0.0.1-rc.5",
+  "version": "0.0.1-rc.6",
   "type": "module",
   "keywords": [
     "ui",
@@ -23,8 +23,12 @@
     "prettier": "prettier \"**/*.{ts,tsx}\"",
     "typecheck": "tsc"
   },
-  "module": "./index.mjs",
   "types": "./index.d.mts",
+  "files": [
+    "dist",
+    "README.md",
+    "package.json"
+  ],
   "exports": {
     ".": {
       "import": "./index.mjs",
@@ -38,9 +42,9 @@
       "import": "./hooks/*.mjs",
       "types": "./hooks/*.d.mts"
     },
-    "./styles.css": {
-      "import": "./styles/index.css",
-      "require": "./styles/index.css"
+    "./styles/*": {
+      "import": "./styles/*.css",
+      "require": "./styles/*.css"
     }
   },
   "sideEffects": false,

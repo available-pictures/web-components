@@ -2,6 +2,7 @@
   "name": "@available-pictures/shadcn",
   "version": "4.19.0",
   "type": "module",
+  "license": "UNLICENSED",
   "keywords": [
     "ui",
     "shadcn",
@@ -17,20 +18,17 @@
     "start": "npm run catch",
     "build": "node scripts/build.js"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "package.json"
+  ],
   "exports": {
-    "./components/*": {
-      "import": "./components/*.mjs",
-      "types": "./components/*.d.mts"
+    "./**/*": {
+      "import": "./dist/**/*.mjs",
+      "types": "./dist/**/*.d.mts"
     },
-    "./hooks/*": {
-      "import": "./hooks/*.mjs",
-      "types": "./hooks/*.d.mts"
-    },
-    "./lib/*": {
-      "import": "./lib/*.mjs",
-      "types": "./lib/*.d.mts"
-    },
-    "./styles/*": "./styles/*"
+    "./styles/*": "./dist/styles/*"
   },
   "sideEffects": false,
   "peerDependencies": {

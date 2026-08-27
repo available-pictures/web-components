@@ -11,7 +11,9 @@ on:
         required: true
         type: choice
         options:
+          - packages/oxlint-plugin-config
           - packages/ui
+          - packages/typescript-plugin-config
           - packages/shadcn
       tag:
         description: Tag to publish
@@ -20,6 +22,7 @@ on:
         options:
           - ""
           - rc
+          - canary
 
 jobs:
   publish:
@@ -41,12 +44,12 @@ jobs:
       - run: rm -rf node_modules package-lock.json
       - run: npm install
       - run: npm run catch
-      - run: npm run build
+      - run: npm run build -- --filter="./${{ inputs.package }}"
       - run: |
           if [ -n "${{ inputs.tag }}" ]; then
-            npm publish ./${{ inputs.package }}/dist --tag "${{ inputs.tag }}"
+            npm publish ${{ inputs.package }} --tag "${{ inputs.tag }}"
           else
-            npm publish ./${{ inputs.package }}/dist
+            npm publish ${{ inputs.package }}
           fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

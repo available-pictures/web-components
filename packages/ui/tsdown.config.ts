@@ -9,7 +9,7 @@ export default defineConfig({
       presets: [reactCompilerPreset()],
     }),
   ],
-  entry: ["src/index.ts"],
+  entry: ["src/index.ts", "src/**/*.(ts|tsx)"],
   // Do not support legacy browsers, so we can use ESM format only
   format: ["esm"],
   dts: true,
@@ -17,7 +17,7 @@ export default defineConfig({
   sourcemap: true,
   unbundle: true,
   treeshake: true,
-  copy: ["src/styles", "package.json", "README.md"],
+  copy: ["src/styles"],
   deps: {
     neverBundle: true,
   },

@@ -15,7 +15,7 @@ export default defineConfig({
   sourcemap: false,
   unbundle: true,
   treeshake: true,
-  copy: ["src/styles", "package.json", "README.md"],
+  copy: ["src/styles"],
   deps: {
     neverBundle: ["react", "react-dom"],
   },
