@@ -29,7 +29,8 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: "@available-pictures"
           cache: npm
-      - run: npm ci
+      # https://github.com/npm/cli/issues/4828
+      - run: npm install
       - run: npm run catch
       - run: npm run build
       - run: npm publish ./${{ inputs.package }}/dist
