@@ -43,7 +43,7 @@ jobs:
       # https://github.com/npm/cli/issues/4828
       - run: rm -rf node_modules package-lock.json
       - run: npm install
-      - run: npm run catch
+      - run: npm run catch -- --filter="./${{ inputs.package }}"
       - run: npm run build -- --filter="./${{ inputs.package }}"
       - run: |
           if [ -n "${{ inputs.tag }}" ]; then
