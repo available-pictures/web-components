@@ -12,6 +12,12 @@ on:
         type: choice
         options:
           - packages/ui
+      tag:
+        description: Tag to publish
+        required: false
+        type: choice
+        options:
+          - rc
 
 jobs:
   publish:
@@ -34,6 +40,11 @@ jobs:
       - run: npm install
       - run: npm run catch
       - run: npm run build
-      - run: npm publish ./${{ inputs.package }}/dist
+      - run: |
+          if [ -n "${{ inputs.tag }}" ]; then
+            npm publish ./${{ inputs.package }}/dist --tag "${{ inputs.tag }}"
+          else
+            npm publish ./${{ inputs.package }}/dist
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
