@@ -1,6 +1,6 @@
 {
   "name": "@available-pictures/ui",
-  "version": "0.0.1-rc.6",
+  "version": "0.0.1-rc.7",
   "type": "module",
   "keywords": [
     "ui",
@@ -31,20 +31,20 @@
   ],
   "exports": {
     ".": {
-      "import": "./index.mjs",
-      "types": "./index.d.mts"
+      "import": "./dist/index.mjs",
+      "types": "./dist/index.d.mts"
     },
     "./*": {
-      "import": "./components/*.mjs",
-      "types": "./components/*.d.mts"
+      "import": "./dist/components/*.mjs",
+      "types": "./dist/components/*.d.mts"
     },
     "./hooks/*": {
-      "import": "./hooks/*.mjs",
-      "types": "./hooks/*.d.mts"
+      "import": "./dist/hooks/*.mjs",
+      "types": "./dist/hooks/*.d.mts"
     },
     "./styles/*": {
-      "import": "./styles/*.css",
-      "require": "./styles/*.css"
+      "import": "./dist/styles/*.css",
+      "require": "./dist/styles/*.css"
     }
   },
   "sideEffects": false,

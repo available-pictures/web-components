@@ -32,3 +32,7 @@ A monorepo with a shared UI kit based on **shadcn/ui** and applications that con
 | `npm run prettier`     | Format check             |
 | `npm run prettier:fix` | Format code              |
 | `npm run typecheck`    | TypeScript type checking |
+
+> If you need use command only for selected package you can use: `npm run {command} -- --filter="./path/to/package"`.
+>
+> Example: `npm run build -- --filter="./packages/ui"`
