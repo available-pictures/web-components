@@ -12,6 +12,7 @@ on:
         type: choice
         options:
           - packages/ui
+          - packages/shadcn
       tag:
         description: Tag to publish
         required: false
