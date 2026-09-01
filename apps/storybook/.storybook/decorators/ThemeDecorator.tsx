@@ -2,6 +2,7 @@ import React from "react";
 import { useGlobals } from "storybook/internal/preview-api";
 import type { PartialStoryFn } from "storybook/internal/types";
 
+const LIGHT_CLASSNAME = "light";
 const DARK_CLASSNAME = "dark";
 
 const DEFAULT_BACKGROUNDS_VALUE = "light";
@@ -28,11 +29,8 @@ export function ThemeDecorator(Story: PartialStoryFn) {
   React.useEffect(() => {
     const root = document.documentElement;
 
-    if (isDarkStory) {
-      root.classList.add(DARK_CLASSNAME);
-    } else {
-      root.classList.remove(DARK_CLASSNAME);
-    }
+    root.classList.toggle(DARK_CLASSNAME, isDarkStory);
+    root.classList.toggle(LIGHT_CLASSNAME, !isDarkStory);
   }, [isDarkStory]);
 
   useAlwaysBackgrounds();

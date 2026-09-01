@@ -1,4 +1,4 @@
 @import "./tailwind.css";
-@import "./layers/layers.pointer.css";
+@import "./layers/base.pointer.css";
 @import "./fonts/geist.css";
 @import "./themes.css";

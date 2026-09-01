@@ -9,10 +9,8 @@ A centralized library of reusable React components, hooks, and styles used by al
 ## Tech Stack
 
 - **React 19** — components and primitives
-- **@base-ui/react** — accessible primitives (Button, etc.)
+- **@shadcn** — accessible primitives (Button, etc.)
 - **Tailwind CSS 4** — utility classes
-- **class-variance-authority** — component variants
-- **clsx + tailwind-merge** — conditional classes (`cn`)
 - **lucide-react** — icons
 - **tsdown** — library build tool
 

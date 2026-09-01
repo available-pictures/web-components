@@ -5,13 +5,13 @@
     "paths": {
       "@available-pictures/ui": ["../../packages/ui/src/index.ts"],
       "@available-pictures/ui/*": ["../../packages/ui/src/components/*"],
-      "@available-pictures/ui/styles/index.css": [
-        "../../packages/ui/src/styles/index.css"
-      ],
+      "@available-pictures/ui/styles/*": ["../../packages/ui/src/styles/*"],
       "@available-pictures/shadcn/components/*": [
         "../../packages/shadcn/src/components/*.tsx"
       ],
-      "@available-pictures/shadcn/hooks/*": ["../../packages/shadcn/src/hooks/*"],
+      "@available-pictures/shadcn/hooks/*": [
+        "../../packages/shadcn/src/hooks/*"
+      ],
       "@available-pictures/shadcn/lib/*": ["../../packages/shadcn/src/lib/*"],
       "@available-pictures/shadcn/styles/*": [
         "../../packages/shadcn/src/styles/*"

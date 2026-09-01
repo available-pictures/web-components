@@ -1,23 +1,17 @@
 # Web Components
 
-A monorepo with a shared UI kit based on **shadcn/ui** and applications that consume it.
-
-## Tech Stack
-
-- **Turborepo** — task orchestration across packages
-- **React** — frontend framework
-- **TypeScript** — type safety
-- **Storybook** — component development and visual testing
+A monorepo with packages for web projects by @available.pictures.
 
 ## Structure
 
 ```
 ├── apps/
-│   └── storybook/   # Storybook app for UI component development
+│   └── storybook/                 # Storybook app for UI kit development
 └── packages/
-│   ├── oxlint-plugin-config/      # Common configs for oxlint
-│   ├── typescript-plugin-config/  # Common configs for typescript
-    └── ui/                        # UI kit (@available-pictures/ui)
+    ├── oxlint-plugin-config/      # Common configs for oxlint
+    ├── shadcn/                    # Distributing `shadcn/ui` bundled package
+    ├── typescript-plugin-config/  # Common configs for typescript
+    └── ui/                        # Shared UI kit for web projects by @available.pictures
 ```
 
 ## Quick Start
