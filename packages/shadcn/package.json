@@ -24,9 +24,17 @@
     "package.json"
   ],
   "exports": {
-    "./**/*": {
-      "import": "./dist/**/*.mjs",
-      "types": "./dist/**/*.d.mts"
+    "./components/*": {
+      "types": "./dist/components/*.d.mts",
+      "import": "./dist/components/*.mjs"
+    },
+    "./hooks/*": {
+      "types": "./dist/components/*.d.mts",
+      "import": "./dist/components/*.mjs"
+    },
+    "./lib/*": {
+      "types": "./dist/lib/*.d.mts",
+      "import": "./dist/lib/*.mjs"
     },
     "./styles/*": "./dist/styles/*"
   },
