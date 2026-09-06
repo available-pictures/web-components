@@ -17,7 +17,7 @@ export default defineConfig({
   format: ["esm"],
   dts: true,
   clean: true,
-  sourcemap: true,
+  sourcemap: false,
   unbundle: true,
   treeshake: true,
   copy: ["src/styles"],

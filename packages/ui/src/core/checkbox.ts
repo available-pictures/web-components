@@ -1,1 +1,1 @@
-export * from "@available-pictures/shadcn/components/checkbox";
+export { Checkbox } from "@available-pictures/shadcn/components/checkbox";

@@ -1,1 +1,6 @@
-export * from "@available-pictures/shadcn/components/marker";
+export {
+  Marker,
+  MarkerIcon,
+  MarkerContent,
+  markerVariants,
+} from "@available-pictures/shadcn/components/marker";

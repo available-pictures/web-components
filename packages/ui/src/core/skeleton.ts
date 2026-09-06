@@ -1,1 +1,1 @@
-export * from "@available-pictures/shadcn/components/skeleton";
+export { Skeleton } from "@available-pictures/shadcn/components/skeleton";

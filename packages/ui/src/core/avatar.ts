@@ -1,1 +1,8 @@
-export * from "@available-pictures/shadcn/components/avatar";
+export {
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarBadge,
+} from "@available-pictures/shadcn/components/avatar";

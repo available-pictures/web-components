@@ -1,1 +1,1 @@
-export * from "@available-pictures/shadcn/components/slider";
+export { Slider } from "@available-pictures/shadcn/components/slider";

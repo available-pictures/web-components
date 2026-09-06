@@ -1,1 +1,1 @@
-export * from "@available-pictures/shadcn/components/kbd";
+export { Kbd, KbdGroup } from "@available-pictures/shadcn/components/kbd";

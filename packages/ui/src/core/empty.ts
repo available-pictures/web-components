@@ -1,1 +1,8 @@
-export * from "@available-pictures/shadcn/components/empty";
+export {
+  Empty,
+  EmptyHeader,
+  EmptyTitle,
+  EmptyDescription,
+  EmptyContent,
+  EmptyMedia,
+} from "@available-pictures/shadcn/components/empty";

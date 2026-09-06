@@ -1,1 +1,1 @@
-export * from "@available-pictures/shadcn/components/textarea";
+export { Textarea } from "@available-pictures/shadcn/components/textarea";

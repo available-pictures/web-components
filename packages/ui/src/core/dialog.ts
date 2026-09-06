@@ -1,1 +1,12 @@
-export * from "@available-pictures/shadcn/components/dialog";
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
+} from "@available-pictures/shadcn/components/dialog";

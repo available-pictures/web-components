@@ -1,1 +1,8 @@
-export * from "@available-pictures/shadcn/components/popover";
+export {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@available-pictures/shadcn/components/popover";

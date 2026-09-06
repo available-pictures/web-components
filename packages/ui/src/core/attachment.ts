@@ -1,1 +1,11 @@
-export * from "@available-pictures/shadcn/components/attachment";
+export {
+  Attachment,
+  AttachmentGroup,
+  AttachmentMedia,
+  AttachmentContent,
+  AttachmentTitle,
+  AttachmentDescription,
+  AttachmentActions,
+  AttachmentAction,
+  AttachmentTrigger,
+} from "@available-pictures/shadcn/components/attachment";

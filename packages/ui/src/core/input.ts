@@ -1,1 +1,1 @@
-export * from "@available-pictures/shadcn/components/input";
+export { Input } from "@available-pictures/shadcn/components/input";
