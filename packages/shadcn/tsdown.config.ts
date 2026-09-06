@@ -13,6 +13,7 @@ export default defineConfig({
     // }),
   ],
   entry: ["src/**/*.(ts|tsx)"],
+  // Do not support legacy browsers, so we can use ESM format only
   format: ["esm"],
   dts: true,
   clean: true,
