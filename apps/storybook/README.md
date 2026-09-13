@@ -101,7 +101,7 @@ export const Playground: Story = {};
 
 ```bash
 npm run lint
-npm run prettier:fix
+npm run oxfmt:fix
 ```
 
 ## TypeScript

@@ -1,14 +1,14 @@
 {
   "name": "@internal/storybook",
-  "private": true,
   "version": "0.0.2",
+  "private": true,
   "type": "module",
   "scripts": {
     "build": "storybook build --output-dir ./dist",
     "serve": "npx serve dist",
     "start": "storybook dev -p 6006",
     "lint": "oxlint",
-    "prettier": "prettier \"**/*.{ts,tsx}\"",
+    "format": "oxfmt",
     "typecheck": "tsc"
   },
   "devDependencies": {
@@ -20,8 +20,8 @@
     "@storybook/react-vite": "^10",
     "@tailwindcss/vite": "^4",
     "@types/node": "^24",
-    "@types/react-dom": "^19",
     "@types/react": "^19",
+    "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6",
     "@vitest/browser-playwright": "^4",
     "lucide-react": "1.41.0",

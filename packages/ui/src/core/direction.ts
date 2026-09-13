@@ -1,4 +1,1 @@
-export {
-  DirectionProvider,
-  useDirection,
-} from "@available-pictures/shadcn/components/direction";
+export { DirectionProvider, useDirection } from "@available-pictures/shadcn/components/direction";

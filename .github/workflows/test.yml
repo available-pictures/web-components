@@ -21,7 +21,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
 
-  prettier:
+  oxfmt:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
@@ -30,7 +30,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
-      - run: npm run prettier
+      - run: npm run oxfmt
 
   typecheck:
     runs-on: ubuntu-26.04

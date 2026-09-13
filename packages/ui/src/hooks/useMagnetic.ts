@@ -2,9 +2,7 @@ import React from "react";
 
 type Position = { x: number; y: number };
 
-type Offset =
-  | number
-  | Partial<{ top: number; right: number; bottom: number; left: number }>;
+type Offset = number | Partial<{ top: number; right: number; bottom: number; left: number }>;
 
 type MagneticConfig = {
   mass: number;
@@ -26,10 +24,7 @@ function clampValue(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
 
-function clampPosition(
-  position: Position,
-  offset: Offset | undefined,
-): Position {
+function clampPosition(position: Position, offset: Offset | undefined): Position {
   if (offset === undefined) {
     return position;
   }
@@ -42,16 +37,8 @@ function clampPosition(
   }
 
   return {
-    x: clampValue(
-      position.x,
-      -(offset.left ?? Infinity),
-      offset.right ?? Infinity,
-    ),
-    y: clampValue(
-      position.y,
-      -(offset.top ?? Infinity),
-      offset.bottom ?? Infinity,
-    ),
+    x: clampValue(position.x, -(offset.left ?? Infinity), offset.right ?? Infinity),
+    y: clampValue(position.y, -(offset.top ?? Infinity), offset.bottom ?? Infinity),
   };
 }
 
@@ -81,9 +68,7 @@ function useMagnetic(config: Partial<MagneticConfig> = {}) {
 
   React.useEffect(() => {
     stepRef.current = (time: number) => {
-      const dt = lastTime.current
-        ? Math.min((time - lastTime.current) / 1000, 0.064)
-        : 0.016;
+      const dt = lastTime.current ? Math.min((time - lastTime.current) / 1000, 0.064) : 0.016;
       lastTime.current = time;
 
       const dx = target.current.x - position.current.x;

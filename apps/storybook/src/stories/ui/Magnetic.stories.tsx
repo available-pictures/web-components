@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-
 import { Button } from "@available-pictures/ui/button";
 import { Magnetic } from "@available-pictures/ui/magnetic";
+
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {
   title: "External/Magnetic",
@@ -24,8 +24,7 @@ const meta = {
       table: { defaultValue: { summary: "20" } },
     },
     offset: {
-      description:
-        "Max offset in pixels (number for all sides, or object for per-side)",
+      description: "Max offset in pixels (number for all sides, or object for per-side)",
       control: "object",
     },
     children: {

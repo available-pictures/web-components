@@ -14,8 +14,8 @@
     },
     "lint": {},
     "lint:fix": {},
-    "prettier": {},
-    "prettier:fix": {},
+    "format": {},
+    "format:fix": {},
     "typecheck": { "dependsOn": ["^typecheck"] }
   }
 }

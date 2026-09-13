@@ -1,35 +1,27 @@
 {
   "name": "@available-pictures/ui",
   "version": "0.0.1-rc.18",
-  "type": "module",
-  "license": "MIT",
-  "keywords": [
-    "ui",
-    "ui-kit",
-    "design",
-    "frontend"
-  ],
   "description": "The UI Kit for public web projects.",
+  "keywords": [
+    "design",
+    "frontend",
+    "ui",
+    "ui-kit"
+  ],
+  "license": "MIT",
   "repository": {
     "type": "git",
-    "directory": "packages/ui",
-    "url": "github:available-pictures/web-components"
+    "url": "github:available-pictures/web-components",
+    "directory": "packages/ui"
   },
-  "publishConfig": {
-    "@available-pictures:registry": "https://npm.pkg.github.com"
-  },
-  "scripts": {
-    "build": "tsdown",
-    "lint": "oxlint",
-    "prettier": "prettier \"**/*.{ts,tsx}\"",
-    "typecheck": "tsc"
-  },
-  "types": "./index.d.mts",
   "files": [
     "dist",
     "README.md",
     "package.json"
   ],
+  "type": "module",
+  "sideEffects": false,
+  "types": "./index.d.mts",
   "exports": {
     ".": {
       "import": "./dist/index.mjs",
@@ -52,10 +44,18 @@
       "require": "./dist/styles/*"
     }
   },
-  "sideEffects": false,
-  "peerDependencies": {
-    "react": "^19",
-    "react-dom": "^19"
+  "publishConfig": {
+    "@available-pictures:registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@available-pictures/shadcn": "4.21.0",
+    "cn": "0.2.6"
   },
   "devDependencies": {
     "@rolldown/plugin-babel": "^0.2.3",
@@ -70,8 +70,8 @@
     "tsdown": "^0.22",
     "typescript": "^6"
   },
-  "dependencies": {
-    "@available-pictures/shadcn": "4.21.0",
-    "cn": "0.2.6"
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
   }
 }

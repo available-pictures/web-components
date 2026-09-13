@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Button } from "@available-pictures/ui/button";
 import { ArrowRight, ChevronDown, Plus, Trash2 } from "lucide-react";
 import { fn } from "storybook/test";
 import { expect, userEvent, within } from "storybook/test";
 
-import { Button } from "@available-pictures/ui/button";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {
   title: "Core/Button",
@@ -38,29 +38,13 @@ const meta = {
     variant: {
       description: "Visual style of the button",
       control: "select",
-      options: [
-        "default",
-        "outline",
-        "secondary",
-        "ghost",
-        "destructive",
-        "link",
-      ],
+      options: ["default", "outline", "secondary", "ghost", "destructive", "link"],
       table: { defaultValue: { summary: "default" } },
     },
     size: {
       description: "Size preset of the button",
       control: "select",
-      options: [
-        "default",
-        "xs",
-        "sm",
-        "lg",
-        "icon",
-        "icon-xs",
-        "icon-sm",
-        "icon-lg",
-      ],
+      options: ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
       table: { defaultValue: { summary: "default" } },
     },
     disabled: {
@@ -287,9 +271,7 @@ export const AsAnchor: Story = {
   render: (args) => (
     <Button
       {...args}
-      render={
-        <a href="https://storybook.js.org" target="_blank" rel="noreferrer" />
-      }
+      render={<a href="https://storybook.js.org" target="_blank" rel="noreferrer" />}
     >
       Go to docs
     </Button>

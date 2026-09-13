@@ -2,27 +2,30 @@
   "name": "available-pictures",
   "version": "0.0.1",
   "private": true,
-  "type": "module",
   "repository": {
     "type": "git",
     "url": "github:available-pictures/web-components"
   },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
   "scripts": {
+    "postinstall": "npm run catch",
     "build": "turbo build",
     "catch": "turbo catch",
     "serve": "turbo serve",
     "start": "turbo start",
     "lint": "turbo lint",
     "lint:fix": "turbo lint -- --fix",
-    "prettier": "turbo prettier",
-    "prettier:fix": "turbo prettier -- --write",
+    "format": "turbo format -- --check",
+    "format:fix": "turbo format",
     "typecheck": "turbo typecheck"
   },
   "devDependencies": {
-    "@trivago/prettier-plugin-sort-imports": "^6.0.2",
-    "oxlint": "1.79.0",
-    "prettier": "3.9.6",
-    "prettier-plugin-tailwindcss": "0.8.1",
+    "oxfmt": "0.67.0",
+    "oxlint": "1.82.0",
     "turbo": "2.10.12",
     "typescript": "6.0.3"
   },
@@ -34,9 +37,5 @@
   },
   "engines": {
     "node": ">=26.0.0"
-  },
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ]
+  }
 }

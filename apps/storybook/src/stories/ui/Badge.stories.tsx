@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Badge } from "@available-pictures/ui/badge";
 import { ArrowRight, ArrowUpRightIcon, Trash2 } from "lucide-react";
 import { fn } from "storybook/test";
 import { expect, userEvent, within } from "storybook/test";
 
-import { Badge } from "@available-pictures/ui/badge";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {
   title: "Core/Badge",

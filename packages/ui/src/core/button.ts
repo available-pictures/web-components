@@ -1,4 +1,1 @@
-export {
-  Button,
-  buttonVariants,
-} from "@available-pictures/shadcn/components/button";
+export { Button, buttonVariants } from "@available-pictures/shadcn/components/button";

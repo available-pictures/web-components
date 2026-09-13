@@ -1,8 +1,9 @@
 import { DarkModeDocsContainer } from "@storybook-community/storybook-dark-mode/docs";
-import type { Preview } from "@storybook/react-vite";
 
 import { DirectionDecorator } from "./decorators/DirectionDecorator";
 import { ThemeDecorator } from "./decorators/ThemeDecorator";
+
+import type { Preview } from "@storybook/react-vite";
 
 import "@available-pictures/ui/styles/index.css";
 

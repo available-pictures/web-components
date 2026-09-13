@@ -1,16 +1,14 @@
 import React from "react";
 
-import {
-  type MagneticConfig,
-  type Position,
-  useMagnetic,
-} from "@/ui/hooks/useMagnetic";
+import { type MagneticConfig, type Position, useMagnetic } from "@/ui/hooks/useMagnetic";
 
 type MagneticProps = React.PropsWithChildren<
   React.ComponentProps<"span"> & Partial<MagneticConfig>
 >;
 
 const DEFAULT_VALUE: Position = { x: 0, y: 0 };
+
+const generateTransform = (position: Position) => `translate(${position.x}px, ${position.y}px)`;
 
 function Magnetic({
   children,
@@ -24,14 +22,15 @@ function Magnetic({
   const magnetize = useMagnetic({ mass, tension, friction, offset });
   const [position, setPosition] = React.useState({ x: 0, y: 0 });
   const elementRef = React.useRef<HTMLDivElement>(null);
-
-  const transform = `translate(${position.x}px, ${position.y}px)`;
+  const transform = generateTransform(position);
 
   const onChange = (pos: Position) => {
     const node = elementRef.current;
+
     if (node) {
-      node.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+      node.style.transform = generateTransform(pos);
     }
+
     setPosition(pos);
   };
 

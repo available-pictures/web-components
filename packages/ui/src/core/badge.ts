@@ -1,4 +1,1 @@
-export {
-  Badge,
-  badgeVariants,
-} from "@available-pictures/shadcn/components/badge";
+export { Badge, badgeVariants } from "@available-pictures/shadcn/components/badge";

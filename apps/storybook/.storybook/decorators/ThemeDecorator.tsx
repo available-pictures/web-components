@@ -1,5 +1,7 @@
 import React from "react";
+
 import { useGlobals } from "storybook/internal/preview-api";
+
 import type { PartialStoryFn } from "storybook/internal/types";
 
 const LIGHT_CLASSNAME = "light";

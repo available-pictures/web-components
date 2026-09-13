@@ -14,12 +14,7 @@ export default [
   },
   {
     find: /^@available-pictures\/ui\/(.+)$/,
-    replacement: path.resolve(
-      PACKAGES,
-      "ui",
-      SOURCE,
-      isProduction ? "index.mjs" : "index.ts",
-    ),
+    replacement: path.resolve(PACKAGES, "ui", SOURCE, isProduction ? "index.mjs" : "index.ts"),
   },
   {
     find: /^@(?:available-pictures\/shadcn|workspace\/ui)\/(.+)$/,
