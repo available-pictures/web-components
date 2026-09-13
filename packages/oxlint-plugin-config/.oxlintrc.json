@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "oxc", "import"],
+  "ignorePatterns": ["**/dist", "**/node_modules", "**/*.config.(js|ts)"],
+  "rules": {
+    "curly": "error",
+    "import/no-cycle": "error"
+  }
+}

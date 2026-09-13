@@ -1,0 +1,4 @@
+{
+  "extends": "@available-pictures/typescript-plugin-config/tsconfig.node.json",
+  "include": ["vite.config.ts"]
+}

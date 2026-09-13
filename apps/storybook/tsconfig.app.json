@@ -1,0 +1,17 @@
+{
+  "extends": "@available-pictures/typescript-plugin-config/tsconfig.react.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "paths": {
+      "@available-pictures/ui": ["../../packages/ui/src/index.ts"],
+      "@available-pictures/ui/*": ["../../packages/ui/src/components/*"],
+      "@available-pictures/ui/styles/*": ["../../packages/ui/src/styles/*"],
+      "@available-pictures/shadcn/components/*": ["../../packages/shadcn/src/components/*.tsx"],
+      "@available-pictures/shadcn/hooks/*": ["../../packages/shadcn/src/hooks/*"],
+      "@available-pictures/shadcn/lib/*": ["../../packages/shadcn/src/lib/*"],
+      "@available-pictures/shadcn/styles/*": ["../../packages/shadcn/src/styles/*"],
+      "@workspace/ui/*": ["../../packages/shadcn/src/*"]
+    }
+  },
+  "include": [".storybook/**/*", "src/**/*"]
+}
