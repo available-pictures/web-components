@@ -1,0 +1,77 @@
+name: Automate Bump of @available-pictures/shadcn
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+jobs:
+  bump:
+    runs-on: ubuntu-26.04
+
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.7.0
+          cache: npm
+
+      - name: Get current shadcn version
+        id: current
+        run: |
+          OLD_VERSION=$(node -p "require('./packages/shadcn/package.json').version")
+          echo "version=$OLD_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Get latest shadcn version
+        id: latest
+        run: |
+          NEW_VERSION=$(npm view shadcn version)
+          echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Check if update needed
+        id: update
+        run: |
+          if [ "${{ steps.current.outputs.version }}" = "${{ steps.latest.outputs.version }}" ]; then
+            echo "Versions match (${{ steps.current.outputs.version }}), no update needed"
+            echo "required=false" >> $GITHUB_OUTPUT
+          else
+            echo "Update needed: ${{ steps.current.outputs.version }} -> ${{ steps.latest.outputs.version }}"
+            echo "required=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Update package.json versions
+        if: steps.update.outputs.required == 'true'
+        run: |
+          NEW_VERSION="${{ steps.latest.outputs.version }}"
+          node -e "
+            const fs = require('fs');
+            const pkg = JSON.parse(fs.readFileSync('./packages/shadcn/package.json', 'utf8'));
+            pkg.version = '$NEW_VERSION';
+            pkg.dependencies.shadcn = '$NEW_VERSION';
+            fs.writeFileSync('./packages/shadcn/package.json', JSON.stringify(pkg, null, 2) + '\n');
+          "
+
+      - name: Install dependencies
+        if: steps.update.outputs.required == 'true'
+        run: npm install
+
+      - name: Catch shadcn components
+        if: steps.update.outputs.required == 'true'
+        run: npm run catch -- --filter="./packages/shadcn"
+
+      - name: Create Pull Request
+        if: steps.update.outputs.required == 'true'
+        uses: peter-evans/create-pull-request@v5
+        with:
+          title: "Bump @available-pictures/shadcn from ${{ steps.current.outputs.version }} to ${{ steps.latest.outputs.version }}"
+          body: |
+            Bumps `shadcn` dependency from `${{ steps.current.outputs.version }}` to `${{ steps.latest.outputs.version }}`.
+          base: development
+          branch: bump/shadcn-${{ steps.latest.outputs.version }}
+          labels: dependencies
+          commit-message: "Bump shadcn from ${{ steps.current.outputs.version }} to ${{ steps.latest.outputs.version }}"
