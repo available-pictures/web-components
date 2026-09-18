@@ -1,1 +1,2 @@
-export * from "./useMagnetic";
+export * from "./use-mobile";
+export * from "./use-magnetic";
