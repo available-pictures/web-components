@@ -2,9 +2,7 @@ import React from "react";
 
 import { type MagneticConfig, type Position, useMagnetic } from "@/ui/hooks/useMagnetic";
 
-type MagneticProps = React.PropsWithChildren<
-  React.ComponentProps<"span"> & Partial<MagneticConfig>
->;
+type MagneticProps = React.PropsWithChildren<React.ComponentProps<"div"> & Partial<MagneticConfig>>;
 
 const DEFAULT_VALUE: Position = { x: 0, y: 0 };
 
@@ -18,6 +16,7 @@ function Magnetic({
   offset,
   onMouseMove,
   onMouseLeave,
+  ...props
 }: MagneticProps) {
   const magnetize = useMagnetic({ mass, tension, friction, offset });
   const [position, setPosition] = React.useState({ x: 0, y: 0 });
@@ -69,6 +68,7 @@ function Magnetic({
       style={{ transform }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      {...props}
     >
       {children}
     </div>
