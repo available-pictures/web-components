@@ -1,6 +1,6 @@
 import React from "react";
 
-import { type MagneticConfig, type Position, useMagnetic } from "@/ui/hooks/useMagnetic";
+import { type MagneticConfig, type Position, useMagnetic } from "@/ui/hooks/use-magnetic";
 
 type MagneticProps = React.PropsWithChildren<React.ComponentProps<"div"> & Partial<MagneticConfig>>;
 
