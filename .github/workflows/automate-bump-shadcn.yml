@@ -62,11 +62,11 @@ jobs:
 
       - name: Lint updated files automatically
         if: steps.update.outputs.required == 'true'
-        run: npm run lint:fix -- --filter="./packages/shadcn"
+        run: npm run lint:fix
 
       - name: Format updated files automatically
         if: steps.update.outputs.required == 'true'
-        run: npm run format:fix -- --filter="./packages/shadcn"
+        run: npm run format:fix
 
       - name: Create Pull Request
         if: steps.update.outputs.required == 'true'
