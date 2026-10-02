@@ -50,10 +50,63 @@ jobs:
           NEW_VERSION="${{ steps.latest.outputs.version }}"
           node -e "
             const fs = require('fs');
-            const pkg = JSON.parse(fs.readFileSync('./packages/shadcn/package.json', 'utf8'));
-            pkg.version = '$NEW_VERSION';
-            pkg.dependencies.shadcn = '$NEW_VERSION';
-            fs.writeFileSync('./packages/shadcn/package.json', JSON.stringify(pkg, null, 2) + '\n');
+            const path = require('path');
+
+            const PKG_NAME = '@available-pictures/shadcn';
+            const NEW_VERSION = process.env.NEW_VERSION;
+            const DEP_FIELDS = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'];
+            const IGNORE_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.next', 'coverage']);
+
+            function walk(dir, files = []) {
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                if (entry.isDirectory()) {
+                  if (IGNORE_DIRS.has(entry.name)) continue;
+                  walk(path.join(dir, entry.name), files);
+                } else if (entry.isFile() && entry.name === 'package.json') {
+                  files.push(path.join(dir, entry.name));
+                }
+              }
+              return files;
+            }
+
+            function updatePkg(filePath) {
+              const raw = fs.readFileSync(filePath, 'utf8');
+              const pkg = JSON.parse(raw);
+              let changed = false;
+
+              for (const field of DEP_FIELDS) {
+                if (pkg[field] && pkg[field][PKG_NAME] && pkg[field][PKG_NAME] !== NEW_VERSION) {
+                  const old = pkg[field][PKG_NAME];
+                  pkg[field][PKG_NAME] = NEW_VERSION;
+                  console.log(\`  \${filePath}: \${field}[\${PKG_NAME}] \${old} -> \${NEW_VERSION}\`);
+                  changed = true;
+                }
+              }
+              return { pkg, changed };
+            }
+
+            // Update /shadcn library package.json
+            const mainPkgPath = './packages/shadcn/package.json';
+            const mainPkg = JSON.parse(fs.readFileSync(mainPkgPath, 'utf8'));
+            mainPkg.version = NEW_VERSION;
+            if (mainPkg.dependencies && mainPkg.dependencies.shadcn) {
+              mainPkg.dependencies.shadcn = NEW_VERSION;
+            }
+            fs.writeFileSync(mainPkgPath, JSON.stringify(mainPkg, null, 2) + '\n');
+            console.log(\`  \${mainPkgPath}: version -> \${NEW_VERSION}\`);
+
+            // Update rest libraries package.json
+            const files = walk('.');
+            let total = 0;
+            for (const f of files) {
+              if (path.resolve(f) === path.resolve(mainPkgPath)) continue;
+              const { pkg, changed } = updatePkg(f);
+              if (changed) {
+                fs.writeFileSync(f, JSON.stringify(pkg, null, 2) + '\n');
+                total++;
+              }
+            }
+            console.log(\`Updated \${total} additional package.json file(s).\`);
           "
 
       - name: Install dependencies
