@@ -46,6 +46,8 @@ jobs:
 
       - name: Update package.json versions
         if: steps.update.outputs.required == 'true'
+        env:
+          NEW_VERSION: ${{ steps.latest.outputs.version }}
         run: |
           NEW_VERSION="${{ steps.latest.outputs.version }}"
           node -e "
