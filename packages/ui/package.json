@@ -54,7 +54,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@available-pictures/shadcn": "4.21.0",
+    "@available-pictures/shadcn": "4.21.1",
     "cn": "0.2.6"
   },
   "devDependencies": {
