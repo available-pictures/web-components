@@ -1,3 +1,1 @@
-export {
-  useIsMobile
-} from "@available-pictures/shadcn/hooks/use-mobile";
+export { useIsMobile } from "@available-pictures/shadcn/hooks/use-mobile";
