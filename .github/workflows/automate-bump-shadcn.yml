@@ -15,6 +15,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: development
 
       - uses: actions/setup-node@v7
         with:
