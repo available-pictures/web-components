@@ -1,6 +1,6 @@
-const fs = require("fs");
-const path = require("path");
-const { execFileSync } = require("child_process");
+import { execFileSync } from "child_process";
+import fs from "node:fs";
+import path from "node:path";
 
 const PKG_NAME = "@available-pictures/shadcn";
 const NEW_VERSION = process.env.NEW_VERSION;
