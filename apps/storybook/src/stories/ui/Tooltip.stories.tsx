@@ -228,17 +228,14 @@ export const CustomStyling: Story = {
     <AutoTooltipProvider
       className="bg-primary text-primary-foreground shadow-lg"
       render={(target) => (
-        <span style={{ fontWeight: 600 }}>{target.getAttribute("aria-label")}</span>
+        <span style={{ fontWeight: 600, textDecoration: "underline" }}>
+          {target.getAttribute("aria-label")}
+        </span>
       )}
     >
-      <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", padding: "1rem" }}>
-        <button aria-label="Styled tooltip" style={{ padding: "0.5rem 1rem" }}>
-          Custom Style
-        </button>
-        <button aria-label="Another styled tooltip" style={{ padding: "0.5rem 1rem" }}>
-          Also Styled
-        </button>
-      </div>
+      <button aria-label="Styled tooltip" style={{ padding: "0.5rem 1rem" }}>
+        Custom Style
+      </button>
     </AutoTooltipProvider>
   ),
 };
@@ -279,78 +276,25 @@ export const CoreComponents: Story = {
   ),
 };
 
-// Icon buttons with tooltips
-export const IconButtons: Story = {
+// Tooltips with different props
+export const NestedProviders: Story = {
   render: () => (
-    <AutoTooltipProvider>
-      <div style={{ display: "flex", gap: "0.5rem", padding: "1rem" }}>
-        <button aria-label="Bold" style={{ padding: "0.5rem" }} title="">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z" />
-            <path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z" />
-          </svg>
-        </button>
-        <button aria-label="Italic" style={{ padding: "0.5rem" }} title="">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <line x1="19" y1="4" x2="10" y2="4" />
-            <line x1="14" y1="20" x2="5" y2="20" />
-            <line x1="15" y1="4" x2="9" y2="20" />
-          </svg>
-        </button>
-        <button aria-label="Underline" style={{ padding: "0.5rem" }} title="">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path d="M6 4v6a6 6 0 0 0 12 0V4" />
-            <line x1="4" y1="20" x2="20" y2="20" />
-          </svg>
-        </button>
-        <button aria-label="Strikethrough" style={{ padding: "0.5rem" }} title="">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <path d="M19 4H9.5a3.5 3.5 0 0 0 0 7h11a3.5 3.5 0 0 1 0 7H3" />
-          </svg>
-        </button>
-        <button aria-label="Code" style={{ padding: "0.5rem" }} title="">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <polyline points="16 18 22 12 16 6" />
-            <polyline points="8 6 2 12 8 18" />
-          </svg>
-        </button>
-      </div>
+    <AutoTooltipProvider delay={0} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <span aria-label="Level 1">Level 1 without delay</span>
+      <AutoTooltipProvider
+        delay={500}
+        grace={500}
+        style={{ display: "flex", flexDirection: "column", gap: 8 }}
+      >
+        <span aria-label="Level 2">Level 2 with delay 500ms</span>
+        <AutoTooltipProvider
+          delay={2000}
+          grace={2000}
+          style={{ display: "flex", flexDirection: "column", gap: 8 }}
+        >
+          <span aria-label="Level 3">Level 3 with delay 2000ms</span>
+        </AutoTooltipProvider>
+      </AutoTooltipProvider>
     </AutoTooltipProvider>
   ),
 };
