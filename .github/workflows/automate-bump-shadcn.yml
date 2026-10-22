@@ -50,7 +50,7 @@ jobs:
         if: steps.update.outputs.required == 'true'
         env:
           NEW_VERSION: ${{ steps.latest.outputs.version }}
-        run: node packages/shadcn/scripts/_bump-package.js
+        run: node packages/shadcn/scripts/_bump-package.js --changelog
 
       - name: Install dependencies
         if: steps.update.outputs.required == 'true'

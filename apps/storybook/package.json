@@ -12,7 +12,7 @@
     "typecheck": "tsc"
   },
   "devDependencies": {
-    "@available-pictures/ui": "0.1.1",
+    "@available-pictures/ui": "0.2.0",
     "@storybook-community/storybook-dark-mode": "^7",
     "@storybook/addon-a11y": "^10",
     "@storybook/addon-docs": "^10",
