@@ -17,4 +17,4 @@ export {
   createEngine,
   twJoin,
   twMerge,
-} from "@available-pictures/shadcn/lib/utils";
+} from "cn";

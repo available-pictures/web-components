@@ -5,7 +5,7 @@ import path from "node:path";
 import VERSIONS from "./_version.js";
 
 const EXCLUDE_FILES = [".gitignore", ".gitkeep"];
-const DIRECTORIES = ["src/components", "src/hooks"];
+const DIRECTORIES = ["src/components", "src/hooks", "src/lib"];
 
 function hasNonGitFiles(dir) {
   try {
@@ -39,8 +39,8 @@ function hasNonGitFiles(dir) {
   }
 }
 
-const hasFiles = DIRECTORIES.map((folder) => hasNonGitFiles(folder)).every(
-  (value) => Boolean(value),
+const hasFiles = DIRECTORIES.map((folder) => hasNonGitFiles(folder)).every((value) =>
+  Boolean(value),
 );
 
 if (!hasFiles) {
