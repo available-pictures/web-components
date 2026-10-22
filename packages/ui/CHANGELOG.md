@@ -1,5 +1,12 @@
 # @available-pictures/ui
 
+## 0.2.1
+
+### Patch Changes
+
+- 4f8b04f: Fix: `AutoTooltipProvider` closes instantly always, added grace parameter
+  Fix: `AutoTooltipProvider` can be nested with different props now.
+
 ## 0.2.0
 
 ### Minor Changes

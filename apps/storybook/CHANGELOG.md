@@ -1,5 +1,12 @@
 # @internal/storybook
 
+## 0.0.7
+
+### Patch Changes
+
+- 4f8b04f: Fix: `AutoTooltipProvider` closes instantly always, added grace parameter
+  Fix: `AutoTooltipProvider` can be nested with different props now.
+
 ## 0.0.6
 
 ### Patch Changes
