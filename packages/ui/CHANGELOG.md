@@ -10,12 +10,6 @@
 
 ### Patch Changes
 
-- Updated shadcn@4.23.0 to shadcn@4.23.1
-
-## 0.2.2
-
-### Patch Changes
-
 - Updated shadcn@4.22.1 to shadcn@4.23.0
 
 ## 0.2.1
