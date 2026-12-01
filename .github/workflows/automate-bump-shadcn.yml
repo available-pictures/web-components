@@ -20,8 +20,12 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 26.7.0
-          cache: npm
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Use the repository npm version
+        run: npm install --global 'npm@^12.0.0'
+        working-directory: ${{ runner.temp }}
 
       - name: Get current shadcn version
         id: current

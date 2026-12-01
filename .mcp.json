@@ -1,0 +1,16 @@
+{
+	"mcpServers": {
+		"shadcn-ui-mcp-w": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"@jpisnice/shadcn-ui-mcp-server",
+				"--framework",
+				"react",
+				"--ui-library",
+				"base"
+			]
+		}
+	}
+}

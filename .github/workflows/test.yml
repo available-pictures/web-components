@@ -1,8 +1,7 @@
 name: Test Workspace
 
 env:
-  NODE_VERSION: 26.7.0
-  NPM_VERSION: 12.0.0
+  NODE_VERSION: 26
 
 on:
   pull_request:
@@ -17,7 +16,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
+          package-manager-cache: false
+      - name: Use the repository npm version
+        run: npm install --global 'npm@^12.0.0'
+        working-directory: ${{ runner.temp }}
       - run: npm ci
       - run: npm run lint
 
@@ -28,7 +30,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
+          package-manager-cache: false
+      - name: Use the repository npm version
+        run: npm install --global 'npm@^12.0.0'
+        working-directory: ${{ runner.temp }}
       - run: npm ci
       - run: npm run format
 
@@ -39,7 +44,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
+          package-manager-cache: false
+      - name: Use the repository npm version
+        run: npm install --global 'npm@^12.0.0'
+        working-directory: ${{ runner.temp }}
       - run: npm ci
       - run: npm run catch
       - run: npm run typecheck

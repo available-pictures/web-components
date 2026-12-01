@@ -1,7 +1,7 @@
 name: Publish package
 
 env:
-  NODE_VERSION: 26.7.0
+  NODE_VERSION: 26
 
 on:
   workflow_dispatch:
@@ -39,7 +39,10 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           registry-url: https://npm.pkg.github.com
           scope: "@available-pictures"
-          cache: npm
+          package-manager-cache: false
+      - name: Use the repository npm version
+        run: npm install --global 'npm@^12.0.0'
+        working-directory: ${{ runner.temp }}
       # https://github.com/npm/cli/issues/4828
       - run: rm -rf node_modules package-lock.json
       - run: npm install
