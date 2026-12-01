@@ -76,8 +76,9 @@ export default function App() {
 2. Export the `default` meta object and stories:
 
 ```tsx
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "@available-pictures/ui/components/button";
+
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {
   title: "UI/Button",
