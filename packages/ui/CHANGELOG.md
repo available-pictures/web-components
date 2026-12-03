@@ -1,5 +1,17 @@
 # @available-pictures/ui
 
+## 0.2.4
+
+### Patch Changes
+
+- Updated shadcn@4.23.1 to shadcn@4.24.0
+
+## 0.2.3
+
+### Patch Changes
+
+- Updated shadcn@4.23.1 to shadcn@4.24.0
+
 ## 0.2.3
 
 ### Patch Changes

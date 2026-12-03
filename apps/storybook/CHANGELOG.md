@@ -1,5 +1,11 @@
 # @internal/storybook
 
+## 0.0.10
+
+### Patch Changes
+
+- Updated shadcn@4.23.1 to shadcn@4.24.0
+
 ## 0.0.9
 
 ### Patch Changes
