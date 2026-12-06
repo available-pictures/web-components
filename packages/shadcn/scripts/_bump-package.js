@@ -88,11 +88,9 @@ function updateChangelog(packagePath, packageName, packageVersion, oldVersion) {
     `- Updated shadcn@${oldVersion} to shadcn@${NEW_VERSION}`,
   ].join("\n");
 
-  // Avoid inserting the same entry twice.
-  if (
-    changelog.includes(`## ${packageVersion}\n`) &&
-    changelog.includes(`- Updated shadcn@${oldVersion} to shadcn@${NEW_VERSION}`)
-  ) {
+  // Avoid inserting the same dependency update twice, even if it was first
+  // written against the dependent's old package version.
+  if (changelog.includes(`- Updated shadcn@${oldVersion} to shadcn@${NEW_VERSION}`)) {
     return;
   }
 
@@ -164,8 +162,6 @@ function updatePackageVersions(oldVersion) {
     }
 
     writeJson(filePath, pkg);
-
-    updateChangelog(filePath, pkg.name, pkg.version, oldVersion);
 
     total++;
 
